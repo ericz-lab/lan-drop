@@ -73,6 +73,14 @@ $("#themeBtn").addEventListener("click", () => {
   applyStatic();
 });
 
+// In the system bar the panel's language and theme hold, and change while the page is open; they are not saved.
+addEventListener("space-bar", (e) => {
+  const panel = (e as CustomEvent<{ lang: "zh" | "en"; theme: "light" | "dark" }>).detail;
+  lang = panel.lang;
+  theme = panel.theme;
+  applyStatic();
+  renderAll();
+});
 // ---------- state ----------
 
 const { kind } = detect(navigator.userAgent, navigator.maxTouchPoints);

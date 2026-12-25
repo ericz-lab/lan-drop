@@ -7,6 +7,9 @@
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <!-- Theme and language before the first paint, so neither flashes. -->
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search);var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};var t=q.get("theme")||g("lan-drop.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);var l=q.get("lang")||g("lan-drop.lang")||((navigator.languages||[navigator.language]).find(function(x){return /^(zh|en)/i.test(x)})||"en");d.lang=/^zh/i.test(l)?"zh-CN":"en"})()</script>
+<!-- Inside Space the system bar stands over the page: what is marked data-space-bar folds away, and the controls in it
+     marked data-space-item move into that bar (docs/app-spec.md#the-system-bar in ai-space). -->
+<script>if (self !== top && /^space-bar /.test(name)) document.write('<script src="/_space/bar.js"><\/script>');</script>
 <link rel="stylesheet" href="./styles.css">
 <!-- ai-space usage heartbeat (docs/usage.md); added at runtime so Bun's HTML bundler leaves it alone. Only answers through the space's router. -->
 <script>(function(){var s=document.createElement("script");s.src="/_space/usage.js";s.defer=true;document.head.appendChild(s)})()</script>
@@ -38,19 +41,19 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
 </svg>
 
-<header class="topbar">
+<header class="topbar" data-space-bar>
   <div class="brand"><span class="mark" aria-hidden="true"><span></span><span></span></span><span data-i18n="appName">局域网快传</span></div>
   <div class="me" id="me" hidden>
     <span class="me-label" data-i18n="meLabel">本机</span>
-    <span class="me-name" id="meName"></span>
+    <span class="me-name" id="meName" data-space-item></span>
     <span class="me-os" id="meOs"></span>
-    <button class="btn btn-ghost btn-sm btn-icon" id="renameBtn" type="button" data-i18n-label="rename"><svg class="ico"><use href="#i-pencil" /></svg></button>
+    <button class="btn btn-ghost btn-sm btn-icon" id="renameBtn" type="button" data-space-item data-i18n-label="rename"><svg class="ico"><use href="#i-pencil" /></svg></button>
     <form class="me-form" id="renameForm" hidden>
-      <input id="renameInput" maxlength="40" autocomplete="off" data-i18n-label="rename">
-      <button class="btn btn-ghost btn-sm btn-icon" type="submit" data-i18n-label="renameSave"><svg class="ico"><use href="#i-check" /></svg></button>
+      <input id="renameInput" data-space-item maxlength="40" autocomplete="off" data-i18n-label="rename">
+      <button class="btn btn-ghost btn-sm btn-icon" type="submit" data-space-item data-i18n-label="renameSave"><svg class="ico"><use href="#i-check" /></svg></button>
     </form>
   </div>
-  <p class="conn" id="conn"><span class="dot wait" id="connDot"></span><span id="connWord" data-i18n="conn_wait">正在连接…</span></p>
+  <p class="conn" id="conn" data-space-item><span class="dot wait" id="connDot"></span><span id="connWord" data-i18n="conn_wait">正在连接…</span></p>
   <div class="tools">
     <div class="seg" role="group" id="langSeg" data-i18n-label="langLabel">
       <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中</button>

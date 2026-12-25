@@ -330,3 +330,5 @@ textarea:hover{border-color:var(--faint)}
 .lan-text h2{font-size:var(--fs-body);font-weight:500}
 .tr-head .save-all{margin-left:auto}
 @media (max-width:719px){.tr-head .save-all{order:3;flex:1 1 100%}}
+/* In Space's system bar no bar of the page is above it. */
+@media (max-width:719px){[data-bar="space"] .pop{top:12px}}
